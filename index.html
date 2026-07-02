@@ -1,0 +1,868 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=5.0"
+    />
+    <title>Baby Shower — Tejaswini & Murthy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Karla:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --cream: #fbf2e2;
+        --cream-deep: #f2e4c9;
+        --paper: #fffbf3;
+        --rust: #a8461c;
+        --maroon: #6e1f2a;
+        --marigold: #e8862e;
+        --marigold-light: #f2a94e;
+        --rose: #d9a9a0;
+        --ink: #2e2117;
+        --ink-soft: #6b5a4b;
+        --gold: #c89b3c;
+        --thread: #8c5a2b;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        min-height: 100%;
+        background:
+          radial-gradient(
+            1200px 800px at 15% -10%,
+            #fff6e6 0%,
+            transparent 60%
+          ),
+          radial-gradient(
+            1000px 700px at 110% 10%,
+            #f7e2c4 0%,
+            transparent 55%
+          ),
+          var(--cream);
+        font-family: "Karla", sans-serif;
+        color: var(--ink);
+        overflow-x: hidden;
+        -webkit-text-size-adjust: 100%;
+      }
+
+      img {
+        max-width: 100%;
+      }
+
+      .stage {
+        min-height: 100vh;
+        min-height: 100dvh; /* dynamic viewport height fixes mobile browser chrome jumpiness */
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 76px 12px 24px; /* tighter top padding so short phone screens don't overflow */
+        position: relative;
+        max-width: 1200px;
+        margin: 0 auto;
+        gap: 20px;
+        width: 100%;
+      }
+
+      /* ---------- Ambient marigold garland strung across the top ---------- */
+      .garland {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 70px;
+        pointer-events: none;
+        z-index: 1;
+      }
+      .garland svg {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+
+      /* ---------- Main Layout Container ---------- */
+      .main-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        gap: 20px;
+        z-index: 2;
+      }
+
+      .interactive-zone {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+        min-height: 340px;
+      }
+
+      /* ---------- Intro copy above envelope ---------- */
+      .intro {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        transition:
+          opacity 0.5s ease,
+          transform 0.5s ease;
+        width: 100%;
+        padding: 0 8px;
+      }
+      .intro.hide {
+        opacity: 0;
+        transform: translateY(-14px);
+        pointer-events: none;
+        display: none;
+      }
+
+      .eyebrow {
+        font-family: "Karla", sans-serif;
+        font-size: clamp(11px, 3vw, 13px);
+        letter-spacing: 0.28em;
+        text-transform: uppercase;
+        color: var(--rust);
+        margin-bottom: 8px;
+        font-weight: 600;
+      }
+      .headline {
+        font-family: "Fraunces", serif;
+        font-weight: 500;
+        font-size: clamp(28px, 8.5vw, 48px);
+        color: var(--maroon);
+        margin: 0 0 8px;
+        line-height: 1.2;
+      }
+      .headline em {
+        font-style: italic;
+        color: var(--rust);
+      }
+      .sub {
+        font-size: clamp(13px, 3.6vw, 15px);
+        color: var(--ink-soft);
+        margin: 0 0 12px;
+        letter-spacing: 0.02em;
+        line-height: 1.4;
+      }
+
+      /* ---------- Envelope ---------- */
+      .envelope-wrap {
+        position: relative;
+        width: 92%;
+        max-width: 400px;
+        aspect-ratio: 3 / 2.05;
+        cursor: pointer;
+        perspective: 1600px;
+        -webkit-tap-highlight-color: transparent;
+        transition: transform 0.3s ease;
+        margin: 0 auto;
+      }
+      .envelope-wrap:hover:not(.opened) {
+        transform: scale(1.02);
+      }
+      .envelope-wrap.opened {
+        cursor: default;
+      }
+
+      .envelope-body {
+        position: absolute;
+        inset: 0;
+        border-radius: 8px;
+        background: linear-gradient(160deg, var(--paper), var(--cream-deep));
+        box-shadow:
+          0 4px 10px rgba(110, 31, 42, 0.08),
+          0 24px 46px -18px rgba(110, 31, 42, 0.35),
+          inset 0 0 0 1px rgba(200, 155, 60, 0.35);
+        overflow: hidden;
+      }
+      .envelope-body::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        top: 38%;
+        background: linear-gradient(
+          180deg,
+          rgba(216, 169, 160, 0.16),
+          rgba(216, 169, 160, 0)
+        );
+      }
+      .side-fold {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        width: 52%;
+        background: linear-gradient(
+          90deg,
+          rgba(168, 70, 28, 0.07),
+          rgba(168, 70, 28, 0)
+        );
+        z-index: 1;
+      }
+      .side-fold.left {
+        left: 0;
+        clip-path: polygon(0 0, 100% 50%, 0 100%);
+      }
+      .side-fold.right {
+        right: 0;
+        transform: scaleX(-1);
+        clip-path: polygon(0 0, 100% 50%, 0 100%);
+      }
+
+      .letter-peek {
+        position: absolute;
+        left: 6%;
+        right: 6%;
+        top: 10%;
+        height: 88%;
+        border-radius: 4px 4px 0 0;
+        background: var(--paper);
+        box-shadow:
+          0 -2px 10px rgba(46, 33, 23, 0.08),
+          inset 0 0 0 1px rgba(200, 155, 60, 0.25);
+        transform: translateY(96%);
+        transition: transform 1s cubic-bezier(0.62, -0.03, 0.2, 1.06);
+        z-index: 2;
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+        padding-top: 14%;
+      }
+      .letter-peek .peek-mark {
+        width: 38px;
+        height: 38px;
+        opacity: 0.55;
+      }
+
+      .envelope-wrap.opened .letter-peek {
+        transform: translateY(-64%);
+      }
+
+      .flap {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 58%;
+        background: linear-gradient(150deg, var(--rose), var(--rust) 120%);
+        clip-path: polygon(0 0, 100% 0, 50% 100%);
+        transform-origin: top center;
+        transition:
+          transform 0.85s cubic-bezier(0.5, 0.02, 0.16, 1),
+          filter 0.6s ease;
+        z-index: 3;
+        box-shadow: 0 10px 18px -12px rgba(46, 33, 23, 0.4);
+      }
+      .envelope-wrap.opened .flap {
+        transform: rotateX(178deg);
+        filter: brightness(0.94);
+      }
+
+      .seal {
+        position: absolute;
+        top: 41%;
+        left: 50%;
+        width: 58px;
+        height: 58px;
+        transform: translate(-50%, -50%);
+        z-index: 5;
+        filter: drop-shadow(0 6px 10px rgba(110, 31, 42, 0.35));
+        transition:
+          opacity 0.35s ease 0.05s,
+          transform 0.5s ease;
+      }
+      .envelope-wrap.opened .seal {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.4);
+        pointer-events: none;
+      }
+
+      .envelope-caption {
+        position: absolute;
+        bottom: 10%;
+        left: 0;
+        right: 0;
+        text-align: center;
+        z-index: 2;
+        font-family: "Cormorant Garamond", serif;
+        font-style: italic;
+        font-size: clamp(14px, 4vw, 18px);
+        color: var(--maroon);
+        letter-spacing: 0.02em;
+      }
+
+      /* ---------- Invitation card (revealed) ---------- */
+      .card-wrap {
+        position: relative;
+        width: 94%;
+        max-width: 410px;
+        margin: 0 auto;
+        opacity: 0;
+        transform: translateY(28px) scale(0.98);
+        transition:
+          opacity 0.7s ease 0.35s,
+          transform 0.7s cubic-bezier(0.2, 0.7, 0.3, 1) 0.35s;
+        pointer-events: none;
+      }
+      .card-wrap.show {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        pointer-events: auto;
+      }
+
+      .card {
+        position: relative;
+        background: var(--paper);
+        border-radius: 16px;
+        padding: 30px 18px 24px;
+        box-shadow:
+          0 25px 50px -20px rgba(110, 31, 42, 0.35),
+          0 2px 0 rgba(200, 155, 60, 0.5) inset;
+        overflow: hidden;
+        text-align: center;
+        width: 100%;
+      }
+      .card::before,
+      .card::after {
+        content: "";
+        position: absolute;
+        left: 14px;
+        right: 14px;
+        height: 1px;
+        background: repeating-linear-gradient(
+          90deg,
+          var(--gold) 0 6px,
+          transparent 6px 11px
+        );
+        opacity: 0.6;
+      }
+      .card::before {
+        top: 12px;
+      }
+      .card::after {
+        bottom: 12px;
+      }
+
+      .card-eyebrow {
+        font-size: 11.5px;
+        letter-spacing: 0.32em;
+        text-transform: uppercase;
+        color: var(--rust);
+        font-weight: 600;
+        margin-top: 8px;
+      }
+
+      .portrait {
+        width: clamp(92px, 24vw, 114px);
+        height: clamp(92px, 24vw, 114px);
+        border-radius: 50%;
+        margin: 16px auto 8px;
+        padding: 4px;
+        background: conic-gradient(
+          from 180deg,
+          var(--marigold),
+          var(--rose),
+          var(--marigold-light),
+          var(--marigold)
+        );
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .portrait img {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        object-fit: cover;
+        display: block;
+        border: 3px solid var(--paper);
+      }
+
+      .name {
+        font-family: "Fraunces", serif;
+        font-weight: 500;
+        font-style: italic;
+        font-size: clamp(24px, 6.8vw, 34px);
+        color: var(--maroon);
+        margin: 8px 0 2px;
+        line-height: 1.2;
+        word-break: break-word;
+      }
+      .name-tag {
+        font-size: clamp(12px, 3.4vw, 13.5px);
+        font-weight: 500;
+        color: var(--ink-soft);
+        margin-bottom: 14px;
+        letter-spacing: 0.03em;
+      }
+
+      .divider {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        margin: 4px 0 16px;
+        color: var(--marigold);
+      }
+      .divider svg {
+        width: 16px;
+        height: 16px;
+        flex-shrink: 0;
+      }
+      .divider .line {
+        height: 1px;
+        width: 40px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          var(--gold),
+          transparent
+        );
+      }
+
+      .details-msg {
+        font-size: clamp(13px, 3.6vw, 14.5px);
+        color: var(--ink);
+        line-height: 1.65;
+        margin: 0 0 20px;
+        padding: 0 4px;
+      }
+
+      .date-badge {
+        display: inline-flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        width: clamp(66px, 18vw, 76px);
+        height: clamp(66px, 18vw, 76px);
+        border-radius: 12px;
+        background: linear-gradient(160deg, var(--rust), var(--maroon));
+        color: var(--cream);
+        margin: 0 auto 18px;
+        box-shadow: 0 10px 18px -8px rgba(110, 31, 42, 0.5);
+        flex-shrink: 0;
+      }
+      .date-badge .dow {
+        font-size: 10.5px;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        opacity: 0.85;
+        margin-top: 4px;
+      }
+      .date-badge .dnum {
+        font-family: "Fraunces", serif;
+        font-size: clamp(22px, 5.5vw, 26px);
+        line-height: 1;
+        font-weight: 600;
+        margin-top: 2px;
+      }
+      .date-badge .mon {
+        font-size: 10px;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        opacity: 0.85;
+        margin-bottom: 4px;
+      }
+
+      .timeline {
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+        margin: 0 0 22px;
+        width: 100%;
+      }
+      .t-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        flex: 1;
+        min-width: 0;
+      }
+      .t-item .t-icon {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        background: var(--cream-deep);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 6px;
+        color: var(--rust);
+        box-shadow: inset 0 0 0 1px rgba(200, 155, 60, 0.4);
+        flex-shrink: 0;
+      }
+      .t-item .t-icon svg {
+        width: 15px;
+        height: 15px;
+      }
+      .t-item .t-label {
+        font-size: 10.5px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--ink-soft);
+        margin-bottom: 3px;
+        white-space: nowrap;
+      }
+      .t-item .t-time {
+        font-family: "Fraunces", serif;
+        font-weight: 600;
+        font-size: clamp(14px, 4vw, 16.5px);
+        color: var(--maroon);
+        white-space: nowrap;
+      }
+      .t-sep {
+        width: 1px;
+        align-self: stretch;
+        background: linear-gradient(
+          180deg,
+          transparent,
+          var(--gold),
+          transparent
+        );
+        margin-top: 4px;
+        flex-shrink: 0;
+      }
+
+      .cta {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 13px 24px;
+        border-radius: 30px;
+        background: linear-gradient(120deg, var(--marigold), var(--rust));
+        color: var(--paper);
+        text-decoration: none;
+        font-size: clamp(13px, 3.6vw, 14px);
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        box-shadow: 0 12px 20px -10px rgba(168, 70, 28, 0.55);
+        transition: transform 0.25s ease;
+        width: 100%;
+        justify-content: center;
+      }
+      .cta:hover {
+        transform: translateY(-1px);
+      }
+      .cta svg {
+        width: 15px;
+        height: 15px;
+        flex-shrink: 0;
+      }
+
+      .card-footer {
+        margin-top: 20px;
+        font-family: "Cormorant Garamond", serif;
+        font-style: italic;
+        font-size: clamp(13px, 3.6vw, 15px);
+        color: var(--ink-soft);
+      }
+
+      .rsvp-foot {
+        text-align: center;
+        margin-top: 16px;
+        font-size: 12px;
+        color: var(--ink-soft);
+        letter-spacing: 0.05em;
+        font-weight: 500;
+      }
+
+      footer.credit {
+        position: relative;
+        z-index: 2;
+        text-align: center;
+        margin-top: 24px;
+        font-size: 11px;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--ink-soft);
+        opacity: 0.6;
+        width: 100%;
+      }
+
+      /* ---------- Very small phones ---------- */
+      @media (max-width: 360px) {
+        .stage {
+          padding: 64px 10px 20px;
+        }
+        .card {
+          padding: 24px 14px 20px;
+        }
+        .timeline {
+          gap: 8px;
+        }
+      }
+
+      /* ---------- Short / landscape phones ---------- */
+      @media (max-height: 560px) and (orientation: landscape) {
+        .stage {
+          padding: 56px 16px 20px;
+          min-height: auto;
+        }
+        .garland {
+          display: none;
+        }
+        .interactive-zone {
+          min-height: 0;
+        }
+      }
+
+      /* ---------- Tablets & laptops ---------- */
+      @media (min-width: 768px) {
+        .stage {
+          padding: 130px 40px 60px;
+          gap: 40px;
+        }
+
+        .main-container {
+          flex-direction: row;
+          align-items: center;
+          justify-content: space-between;
+          gap: 40px;
+        }
+
+        .intro {
+          text-align: left;
+          align-items: flex-start;
+          flex: 1;
+          max-width: 460px;
+        }
+
+        .interactive-zone {
+          flex: 1;
+          max-width: 420px;
+          justify-content: flex-end;
+        }
+
+        .intro.hide {
+          display: flex;
+          opacity: 0;
+          transform: translateX(-20px);
+        }
+
+        .envelope-wrap {
+          width: 100%;
+        }
+
+        .card-wrap {
+          width: 100%;
+        }
+
+        .cta {
+          width: auto;
+        }
+      }
+
+      /* ---------- Large laptops / desktops ---------- */
+      @media (min-width: 1100px) {
+        .stage {
+          padding: 100px 60px 60px;
+          gap: 60px;
+        }
+        .main-container {
+          gap: 70px;
+        }
+        .intro {
+          max-width: 520px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="stage">
+      <div class="garland" aria-hidden="true">
+        <svg viewBox="0 0 800 120" preserveAspectRatio="none">
+          <path
+            d="M0,10 Q100,90 200,20 T400,20 T600,20 T800,10"
+            fill="none"
+            stroke="#8C5A2B"
+            stroke-width="2"
+            opacity="0.55"
+          />
+          <g id="flowers"></g>
+        </svg>
+      </div>
+
+      <div class="main-container">
+        <div class="intro" id="intro">
+          <div class="eyebrow">Please Join Us</div>
+          <h1 class="headline">A little one is<br /><em>on the way</em></h1>
+          <p class="sub">You're warmly invited to celebrate with us</p>
+        </div>
+
+        <div class="interactive-zone">
+          <div class="envelope-wrap" id="envelope">
+            <div class="envelope-body">
+              <div class="side-fold left"></div>
+              <div class="side-fold right"></div>
+              <div class="letter-peek">
+                <svg class="peek-mark" viewBox="0 0 24 24" fill="none">
+                  <circle
+                    cx="12"
+                    cy="12"
+                    r="9"
+                    stroke="#C89B3C"
+                    stroke-width="1.4"
+                  />
+                  <path
+                    d="M8 12c1.2-2 2.2-2 4 0s2.8 2 4 0"
+                    stroke="#A8461C"
+                    stroke-width="1.4"
+                    stroke-linecap="round"
+                  />
+                </svg>
+              </div>
+              <div class="flap"></div>
+              <div class="seal">
+                <svg viewBox="0 0 60 60" fill="none">
+                  <circle cx="30" cy="30" r="28" fill="#E8862E" />
+                  <circle
+                    cx="30"
+                    cy="30"
+                    r="28"
+                    fill="none"
+                    stroke="#C89B3C"
+                    stroke-width="1.5"
+                  />
+                  <g fill="#FBF2E2">
+                    <circle cx="30" cy="18" r="5" />
+                    <circle cx="41" cy="26" r="5" />
+                    <circle cx="37" cy="39" r="5" />
+                    <circle cx="23" cy="39" r="5" />
+                    <circle cx="19" cy="26" r="5" />
+                    <circle cx="30" cy="29" r="6" fill="#A8461C" />
+                  </g>
+                </svg>
+              </div>
+              <div class="envelope-caption">tap to open</div>
+            </div>
+          </div>
+
+          <div class="card-wrap" id="cardWrap">
+            <div class="card">
+              <div class="card-eyebrow">Baby Shower</div>
+
+              <div class="portrait">
+                <img src="./Images/parents.jpeg" alt="Tejaswini & Murthy" />
+              </div>
+
+              <div class="name">Tejaswini & Murthy</div>
+              <div class="name-tag">Parents-to-be</div>
+
+              <div class="divider">
+                <div class="line"></div>
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"
+                  />
+                </svg>
+                <div class="line"></div>
+              </div>
+
+              <div class="details-msg">
+                Join us for an afternoon filled with love, laughter, and
+                blessings as we prepare for our sweet bundle of joy.
+              </div>
+
+              <div class="date-badge">
+                <span class="dow">Sun</span>
+                <span class="dnum">5</span>
+                <span class="mon">July</span>
+              </div>
+
+              <div class="timeline">
+                <div class="t-item">
+                  <div class="t-icon">
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <path
+                        d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"
+                      />
+                    </svg>
+                  </div>
+                  <div class="t-label">Srimantha</div>
+                  <div class="t-time">11:00 AM</div>
+                </div>
+                <div class="t-sep"></div>
+                <div class="t-item">
+                  <div class="t-icon">
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <circle cx="12" cy="12" r="10" />
+                      <path d="M12 6v6l4 2" />
+                    </svg>
+                  </div>
+                  <div class="t-label">Lunch</div>
+                  <div class="t-time">12:00 PM</div>
+                </div>
+              </div>
+
+              <a
+                href="https://share.google/CKJypjAoAh51l2xrl"
+                target="_blank"
+                class="cta"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                >
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+                View Venue Location
+              </a>
+
+              <div class="card-footer">
+                Your presence is our most cherished gift
+              </div>
+            </div>
+            <div class="rsvp-foot"></div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="credit">With Love, The Family</footer>
+    </div>
+
+    <script>
+      const envelope = document.getElementById("envelope");
+      const cardWrap = document.getElementById("cardWrap");
+      const intro = document.getElementById("intro");
+
+      envelope.addEventListener("click", () => {
+        if (!envelope.classList.contains("opened")) {
+          envelope.classList.add("opened");
+
+          setTimeout(() => {
+            envelope.style.display = "none";
+            intro.classList.add("hide");
+            cardWrap.classList.add("show");
+          }, 1000);
+        }
+      });
+    </script>
+  </body>
+</html>
